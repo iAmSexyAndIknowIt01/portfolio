@@ -3,15 +3,34 @@
     "title": "ブリゲドバートル・テルメン | ソフトウェアエンジニア",
     "description": "日本とモンゴルでウェブシステム運用の経験があります。"
   },
+  "Nav": {
+    "label": "メイン",
+    "skip": "本文へスキップ",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "projects": "プロジェクト",
+    "experience": "職務経歴",
+    "skills": "スキル",
+    "about": "アプローチ",
+    "contact": "お問い合わせ",
+    "toDark": "ダークテーマに切り替え",
+    "toLight": "ライトテーマに切り替え",
+    "language": "言語"
+  },
   "Hero": {
-    "title": "こんにちは、ブリゲドバートル・テルメンです",
+    "name": "ブリゲドバートル・テルメン",
+    "role": "ソフトウェアエンジニア",
+    "available": "対応可能",
+    "contact": "お問い合わせ",
+    "photoAlt": "日本の赤い五重塔を背景にしたテルメンの写真",
     "description": "日本とモンゴルでウェブシステム運用の経験があります。"
   },
   "Experience": {
     "title": "職務経歴",
     "exstaffing": "派遣管理ウェブシステムの営業",
     "mstaffing": "派遣管理ウェブシステムの営業",
-    "tikaa": "建設発注管理システムの営業"
+    "tikaa": "建設発注管理システムの営業",
+    "present": "現在"
   },
   "Skills": {
     "title": "スキル",
@@ -95,7 +114,9 @@
         "name": "柔軟性",
         "level": 4,
         "description": "仕様変更や新しい技術にも柔軟に対応できます。"
-      },
+      }
+    ],
+    "languageSkills": [
       {
         "name": "日本語能力（JLPT N2）",
         "level": 4,
@@ -110,13 +131,19 @@
         "name": "英語能力（中級）",
         "level": 4,
         "description": "技術ドキュメントの読解や基本的な業務コミュニケーションが可能です。"
-      },
+      }
+    ],
+    "certifications": [
       {
         "name": "Java能力認定試験（２級）",
-        "level": 4,
         "description": "Javaの基礎およびオブジェクト指向に関する知識を有しています。"
       }
-    ]
+    ],
+    "languages": "語学",
+    "certification": "資格",
+    "stackTitle": "技術スタック",
+    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js",
+    "stackDescription": "常に技術力の向上を心がけています。"
   },
   "Projects": {
     "title": "プロジェクト",
@@ -129,36 +156,9 @@
       "description": "建設プロジェクト、注文、クライアントとのコミュニケーションの管理プロセスを合理化する建設発注管理システム。"
     }
   },
-  "Grid": {
-    "items": {
-      "collaboration": {
-        "title": "クライアントとの協業",
-        "description": "オープンなコミュニケーションを大切にし、クライアントとの協業を重視しています。"
-      },
-      "timezone": {
-        "title": "タイムゾーン対応",
-        "description": "異なるタイムゾーンでのコミュニケーションにも柔軟に対応できます。"
-      },
-      "techstack": {
-        "title": "技術スタック",
-        "description": "常に技術力の向上を心がけています。",
-        "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js"
-      },
-      "passion": {
-        "title": "技術への情熱",
-        "description": "開発に情熱を持つテックエンスージアストです。"
-      },
-      "cta": {
-        "title": "一緒に作りましょう",
-        "description": "一緒にプロジェクトを始めませんか？",
-        "button": "メールをコピー"
-      }
-    }
-  },
   "Approach": {
     "title": "私のアプローチ",
     "description": "日本とモンゴルを中心に、人・ビジネス・テクノロジーをつなぐ実用的なシステム構築に注力しています。",
-
     "ideas": {
       "title": "課題解決重視",
       "description": "実際のビジネスやユーザー課題を深く理解した上で設計します。"
@@ -170,6 +170,26 @@
     "tech": {
       "title": "モダン技術",
       "description": "最新のWeb技術を活用し、拡張性のあるシステムを開発します。"
+    },
+    "collaboration": {
+      "title": "クライアントとの協業",
+      "description": "オープンなコミュニケーションを大切にし、クライアントとの協業を重視しています。"
+    },
+    "timezone": {
+      "title": "タイムゾーン対応",
+      "description": "異なるタイムゾーンでのコミュニケーションにも柔軟に対応できます。"
+    },
+    "passion": {
+      "title": "技術への情熱",
+      "description": "開発に情熱を持つテックエンスージアストです。"
     }
+  },
+  "Contact": {
+    "title": "一緒に作りましょう",
+    "description": "一緒にプロジェクトを始めませんか？",
+    "copy": "メールをコピー",
+    "copied": "メールアドレスをコピーしました",
+    "failed": "コピーできませんでした。上のアドレスを選択してください。",
+    "email": "メールを送る"
   }
 }
