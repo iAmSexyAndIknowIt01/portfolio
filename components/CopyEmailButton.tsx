@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { email } from "@/data";
+import { secondaryButton } from "./buttonStyles";
 
 export default function CopyEmailButton() {
   const t = useTranslations("Contact");
@@ -31,7 +32,7 @@ export default function CopyEmailButton() {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-lg border px-4 sm:px-6 text-sm font-semibold transition-colors hover:border-foreground"
+        className={secondaryButton}
       >
         <Icon size={18} aria-hidden />
         {t("copy")}

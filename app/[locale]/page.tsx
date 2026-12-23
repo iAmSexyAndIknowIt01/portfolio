@@ -14,12 +14,12 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className="fixed left-4 top-3 z-50 -translate-y-20 rounded-lg bg-accent px-4 py-2 text-background focus:translate-y-0"
+        className="fixed left-4 top-3 z-50 -translate-y-20 rounded-lg bg-button px-4 py-2 text-white focus:translate-y-0"
       >
         {t("skip")}
       </a>
       <Navbar />
-      <main id="main" className="mx-auto max-w-5xl px-5 sm:px-8">
+      <main id="main">
         <Hero />
         <Projects />
         <Experience />

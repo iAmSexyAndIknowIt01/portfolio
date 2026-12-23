@@ -1,4 +1,6 @@
 import { useTranslations } from "next-intl";
+import Reveal from "./motion/Reveal";
+import ScrollLine from "./motion/ScrollLine";
 import Section from "./Section";
 
 // Newest first. No `end` means the role is current.
@@ -29,35 +31,45 @@ export default function Experience() {
 
   return (
     <Section id="experience" title={t("title")}>
-      <ol className="space-y-10 border-l pl-6 sm:pl-8">
-        {jobs.map((job) => (
-          <li key={job.key} className="relative">
-            <span
-              aria-hidden
-              className={`absolute top-2 -left-6 h-3 w-3 -translate-x-1/2 rounded-full border-2 sm:-left-8 ${
-                job.end ? "bg-background" : "border-accent bg-accent"
-              }`}
-            />
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="text-lg font-semibold">{job.title}</h3>
-              <p className="text-sm tabular-nums text-muted">
-                {job.start} – {job.end ?? t("present")}
-              </p>
-            </div>
-            <p className="mt-2 leading-relaxed text-muted">{t(job.key)}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {job.skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-md border bg-card px-2.5 py-1 text-[0.8125rem]"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <div className="mx-auto max-w-3xl">
+        <ScrollLine>
+          <ol className="space-y-12">
+            {jobs.map((job) => (
+              <li key={job.key} className="relative">
+                <span
+                  aria-hidden
+                  className={`absolute top-2.5 -left-7 h-3.5 w-3.5 rounded-full border-2 border-accent sm:-left-10 ${
+                    job.end ? "bg-background" : "bg-accent"
+                  }`}
+                />
+                <Reveal>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="text-2xl font-semibold tracking-tight">
+                      {job.title}
+                    </h3>
+                    <p className="text-sm tabular-nums text-muted">
+                      {job.start} – {job.end ?? t("present")}
+                    </p>
+                  </div>
+                  <p className="mt-2 text-lg leading-relaxed text-muted">
+                    {t(job.key)}
+                  </p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {job.skills.map((skill) => (
+                      <li
+                        key={skill}
+                        className="rounded-full bg-tile px-3 py-1.5 text-[0.8125rem]"
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </ScrollLine>
+      </div>
     </Section>
   );
 }

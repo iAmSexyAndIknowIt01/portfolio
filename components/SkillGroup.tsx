@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -18,10 +19,18 @@ function SkillLevel({ level }: { level: number }) {
       className="flex shrink-0 gap-1"
     >
       {Array.from({ length: 5 }, (_, i) => (
-        <span
-          key={i}
-          className={`h-1.5 w-4 rounded-full ${i < level ? "bg-accent" : "bg-border"}`}
-        />
+        <span key={i} className="h-1.5 w-4 overflow-hidden rounded-full bg-border">
+          {i < level && (
+            <motion.span
+              data-reveal
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.2 + i * 0.1 }}
+              className="block h-full origin-left bg-accent"
+            />
+          )}
+        </span>
       ))}
     </span>
   );
@@ -30,10 +39,12 @@ function SkillLevel({ level }: { level: number }) {
 type Props = {
   title: string;
   skills: Skill[];
+  /** Lay the skills out in two columns on wide screens. */
+  wide?: boolean;
 };
 
 /** On phones the descriptions stay folded until the reader asks for them. */
-export default function SkillGroup({ title, skills }: Props) {
+export default function SkillGroup({ title, skills, wide }: Props) {
   const t = useTranslations("Skills");
   const [open, setOpen] = useState(false);
   const listId = useId();
@@ -41,7 +52,7 @@ export default function SkillGroup({ title, skills }: Props) {
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-lg font-semibold">{title}</h3>
+        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -60,7 +71,9 @@ export default function SkillGroup({ title, skills }: Props) {
       </div>
       <ul
         id={listId}
-        className="mt-2 grid gap-x-10 gap-y-4 sm:mt-5 sm:grid-cols-2 sm:gap-y-6"
+        className={`mt-2 grid gap-x-12 gap-y-4 sm:mt-5 sm:gap-y-6 ${
+          wide ? "sm:grid-cols-2" : ""
+        }`}
       >
         {skills.map((skill) => (
           <li key={skill.name}>

@@ -3,22 +3,31 @@
 
 :root {
   color-scheme: light;
-  --background: 210 25% 98%;
-  --foreground: 215 40% 12%;
-  --card: 0 0% 100%;
-  --muted: 215 16% 38%;
-  --border: 214 22% 86%;
-  --accent: 212 90% 38%;
+  --background: 0 0% 100%;
+  --foreground: 240 3% 12%;
+  --surface: 240 11% 96.5%;
+  --tile: 240 11% 96.5%;
+  --muted: 240 2% 42%;
+  --border: 240 6% 84%;
+  --accent: 210 100% 40%;
+  --button: 210 100% 44%;
 }
 
 .dark {
   color-scheme: dark;
-  --background: 215 30% 9%;
-  --foreground: 210 25% 94%;
-  --card: 215 27% 13%;
-  --muted: 213 16% 68%;
-  --border: 215 20% 24%;
-  --accent: 209 95% 74%;
+  --background: 0 0% 0%;
+  --foreground: 240 11% 96.5%;
+  --surface: 240 4% 6%;
+  --tile: 240 3% 12%;
+  --muted: 240 3% 65%;
+  --border: 240 2% 26%;
+  --accent: 209 100% 60%;
+  --button: 210 100% 44%;
+}
+
+/* Tiles on a grey section turn white so they still stand out. */
+:root:not(.dark) .on-surface {
+  --tile: 0 0% 100%;
 }
 
 @layer base {
@@ -30,14 +39,17 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 3.5rem;
   }
 
   body {
+    overflow-x: clip;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto,
-      "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI",
+      Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,

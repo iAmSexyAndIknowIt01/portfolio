@@ -31,6 +31,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className="min-h-screen">
+        {/* Reveal animations start hidden; show everything without JavaScript */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
         <Providers>
           <NextIntlClientProvider locale={locale} messages={messages}>
             {children}

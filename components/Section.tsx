@@ -1,27 +1,34 @@
+import Reveal from "./motion/Reveal";
+
 type Props = {
   id: string;
   title: string;
   intro?: string;
+  /** Grey background, used to separate neighbouring sections. */
+  surface?: boolean;
   children: React.ReactNode;
 };
 
-/** Shared section frame: heading on the left, content on the right. */
-export default function Section({ id, title, intro, children }: Props) {
+/** Shared full-width section with a large centered heading. */
+export default function Section({ id, title, intro, surface, children }: Props) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="grid gap-6 border-t py-12 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 md:py-24"
+      className={`py-16 md:py-28 ${surface ? "on-surface bg-surface" : ""}`}
     >
-      <div className="md:sticky md:top-24 md:self-start">
-        <h2 id={`${id}-title`} className="text-2xl font-bold tracking-tight">
-          {title}
-        </h2>
-        {intro && (
-          <p className="mt-3 text-sm leading-relaxed text-muted">{intro}</p>
-        )}
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <Reveal effect="blur" className="mb-10 text-center md:mb-16">
+          <h2
+            id={`${id}-title`}
+            className="text-4xl font-semibold tracking-tight md:text-6xl"
+          >
+            {title}
+          </h2>
+          {intro && <p className="mt-4 text-lg text-muted">{intro}</p>}
+        </Reveal>
+        {children}
       </div>
-      <div>{children}</div>
     </section>
   );
 }

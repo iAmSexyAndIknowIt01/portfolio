@@ -1,6 +1,9 @@
 import { useTranslations } from "next-intl";
 import { email, githubUrl } from "@/data";
+import { primaryButton } from "./buttonStyles";
 import CopyEmailButton from "./CopyEmailButton";
+import GrowPanel from "./motion/GrowPanel";
+import Reveal from "./motion/Reveal";
 
 export default function Contact() {
   const t = useTranslations("Contact");
@@ -10,31 +13,37 @@ export default function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-title"
-        className="border-t py-14 md:py-28"
+        className="px-3 pb-8 sm:px-6"
       >
-        <h2
-          id="contact-title"
-          className="text-3xl font-bold tracking-tight sm:text-4xl"
-        >
-          {t("title")}
-        </h2>
-        <p className="mt-4 text-lg text-muted">{t("description")}</p>
-        <p className="mt-8 text-xl font-medium break-all sm:text-2xl">
-          {email}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3 [&>:is(a,button)]:flex-1 [&>:is(a,button)]:justify-center sm:[&>:is(a,button)]:flex-none">
-          <a
-            href={`mailto:${email}`}
-            className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-accent px-4 sm:px-6 text-sm font-semibold text-background transition-opacity hover:opacity-85"
-          >
-            {t("email")}
-          </a>
-          <CopyEmailButton />
-        </div>
+        {/* The panel is dark in both themes */}
+        <GrowPanel className="dark mx-auto max-w-7xl rounded-[2rem] bg-tile px-5 py-20 text-center text-foreground md:rounded-[3rem] md:py-36">
+          <Reveal effect="blur">
+            <h2
+              id="contact-title"
+              className="text-4xl font-semibold tracking-tight md:text-7xl"
+            >
+              {t("title")}
+            </h2>
+            <p className="mt-5 text-lg text-muted md:text-xl">
+              {t("description")}
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mt-10 text-xl font-medium break-all sm:text-3xl">
+              {email}
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a href={`mailto:${email}`} className={primaryButton}>
+                {t("email")}
+              </a>
+              <CopyEmailButton />
+            </div>
+          </Reveal>
+        </GrowPanel>
       </section>
 
       {/* TODO: add the LinkedIn link once the real profile URL is known */}
-      <footer className="flex flex-wrap items-center justify-between gap-4 border-t py-8 text-sm text-muted">
+      <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-muted sm:px-8">
         <p>© {new Date().getFullYear()} Telmen Burgedbaatar</p>
         <a
           href={githubUrl}
