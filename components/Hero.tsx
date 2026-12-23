@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import CVButton from "./CVButton";
 import GitHubButton from "./GitHubButton";
 import FloatingAvatar from "./FloatingAvatar";
 
@@ -40,7 +39,7 @@ export default function Hero() {
         transition={{ delay: 0.4 }}
         className="flex gap-4"
       >
-        <CVButton />
+        {/* CVButton is hidden until the new English and Japanese CVs are ready */}
         <GitHubButton />
       </motion.div>
     </section>
