@@ -6,18 +6,9 @@ import {
   useTransform,
   useScroll,
 } from "framer-motion";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import Image from "next/image";
 
 export default function FloatingAvatar() {
-  const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // ✅ prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   /* Mouse tilt */
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -39,8 +30,6 @@ export default function FloatingAvatar() {
     x.set(0);
     y.set(0);
   };
-
-  if (!mounted) return null;
 
   return (
     <motion.div
@@ -68,14 +57,11 @@ export default function FloatingAvatar() {
     >
       {/* Glow */}
       <div
-        className={`
+        className="
           absolute inset-0 rounded-full blur-2xl opacity-50
-          ${
-            theme === "dark"
-              ? "bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500"
-              : "bg-linear-to-r from-blue-400 via-sky-400 to-indigo-400"
-          }
-        `}
+          bg-linear-to-r from-blue-400 via-sky-400 to-indigo-400
+          dark:from-indigo-500 dark:via-purple-500 dark:to-pink-500
+        "
       />
 
       {/* Avatar frame */}
@@ -88,9 +74,13 @@ export default function FloatingAvatar() {
           flex items-center justify-center
         "
       >
-        <img
-          src="/avatar.png"
-          alt="Avatar"
+        <Image
+          src="/images/avatar.png"
+          alt="Telmen Burgedbaatar"
+          width={400}
+          height={400}
+          sizes="(min-width: 768px) 193px, 152px"
+          loading="eager"
           draggable={false}
           className="
             w-[86%] h-[86%]
