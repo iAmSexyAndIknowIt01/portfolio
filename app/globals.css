@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 
 /* =========================
@@ -9,19 +10,29 @@
   --background: 0 0% 100%;
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
-  --muted: 215 20% 65%;
+  --muted: 215 19% 35%;
+  --border: 214 32% 88%;
 }
 
 .dark {
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
   --card: 222.2 84% 8%;
-  --muted: 215 20% 45%;
+  --muted: 215 20% 65%;
+  --border: 217 33% 20%;
 }
 
 /* =========================
    BASE STYLES
 ========================= */
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
+}
 
 html {
   scroll-behavior: smooth;

@@ -54,7 +54,7 @@ function ExperienceItem({
           {skills.map((skill) => (
             <span
               key={skill}
-              className="text-xs px-3 py-1 rounded-full border bg-muted/40 text-muted-foreground"
+              className="text-xs px-3 py-1 rounded-full border bg-muted/10 text-muted-foreground"
             >
               {skill}
             </span>

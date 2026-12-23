@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
@@ -10,6 +12,8 @@ type NavItem = {
 };
 
 export function FloatingNav({ navItems }: { navItems: NavItem[] }) {
+  const [open, setOpen] = useState(false);
+
   return (
     <nav
       className="
@@ -23,8 +27,20 @@ export function FloatingNav({ navItems }: { navItems: NavItem[] }) {
       "
     >
       <div className="flex h-full items-center justify-between px-6">
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="-ml-2 p-2 sm:hidden"
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
         {/* Navigation links */}
-        <div className="flex gap-6">
+        <div className="hidden sm:flex gap-6">
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -42,6 +58,28 @@ export function FloatingNav({ navItems }: { navItems: NavItem[] }) {
           <ThemeToggle />
         </div>
       </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div
+          id="mobile-menu"
+          className="
+            absolute inset-x-0 top-full mt-2 sm:hidden
+            flex flex-col rounded-3xl border bg-background p-3 shadow-lg
+          "
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.link}
+              onClick={() => setOpen(false)}
+              className="rounded-xl px-4 py-3 text-sm font-medium transition hover:text-accent"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }
