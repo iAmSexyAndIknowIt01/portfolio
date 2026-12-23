@@ -1,24 +1,15 @@
-"use client";
-
 import { Github } from "lucide-react";
+import { githubUrl } from "@/data";
 
 export default function GitHubButton() {
   return (
     <a
-      href="https://github.com/iAmSexyAndIknowIt01"
+      href={githubUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="
-        inline-flex items-center gap-2
-        rounded-full border border-muted
-        px-6 py-3 text-sm font-medium
-        text-foreground
-        hover:border-foreground
-        hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]
-        transition
-      "
+      className="inline-flex min-h-12 items-center gap-2 rounded-lg border px-6 text-sm font-semibold transition-colors hover:border-foreground"
     >
-      <Github size={18} />
+      <Github size={18} aria-hidden />
       GitHub
     </a>
   );

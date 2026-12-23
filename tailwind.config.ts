@@ -24,7 +24,7 @@ const config: Config = {
           foreground: "hsl(var(--muted))",
         },
         border: "hsl(var(--border))",
-        accent: "#6366f1",
+        accent: "hsl(var(--accent))",
       },
     },
   },

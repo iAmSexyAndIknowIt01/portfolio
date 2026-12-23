@@ -1,130 +1,77 @@
-"use client";
-
 import { useTranslations } from "next-intl";
-import { Code, Users } from "lucide-react";
+import Section from "./Section";
 
 type Skill = {
   name: string;
-  level: number; // 1 - 5
-  description?: string; // hover дээр харагдана
+  level?: number; // 1 - 5
+  description?: string;
 };
 
-type SkillCardProps = {
-  title: string;
-  skills: Skill[];
-  icon: React.ElementType;
-};
-
-/* ---------- Skill Level (dots + fallback) ---------- */
 function SkillLevel({ level }: { level: number }) {
   return (
-    <div className="flex items-center gap-2 mt-3">
-      {Array.from({ length: 5 }).map((_, i) => {
-        const active = i < level;
-
-        return (
-          <span
-            key={i}
-            title={`Level ${level} / 5`}
-            className={`
-              h-3.5 w-3.5 rounded-full transition
-              ${active ? "bg-blue-300" : "bg-gray-300"}
-            `}
-          />
-        );
-      })}
-
-      {/* Fallback text */}
-      <span className="ml-2 text-xs text-muted-foreground">
-        Lv.{level}
-      </span>
-    </div>
-  );
-}
-
-/* ---------- Tooltip ---------- */
-function Tooltip({ text }: { text: string }) {
-  return (
-    <div
-      className="
-        absolute z-10 bottom-full mb-3
-        w-max max-w-xs px-3 py-2
-        text-xs text-white bg-black/80
-        rounded-lg shadow-lg
-        opacity-0 scale-95
-        transition-all duration-200
-        group-hover:opacity-100 group-hover:scale-100
-        pointer-events-none
-      "
+    <span
+      role="img"
+      aria-label={`${level} / 5`}
+      className="flex shrink-0 gap-1"
     >
-      {text}
-    </div>
+      {Array.from({ length: 5 }, (_, i) => (
+        <span
+          key={i}
+          className={`h-1.5 w-4 rounded-full ${i < level ? "bg-accent" : "bg-border"}`}
+        />
+      ))}
+    </span>
   );
 }
 
-/* ---------- Skill Card ---------- */
-function SkillCard({ title, skills, icon: Icon }: SkillCardProps) {
+function SkillGroup({ title, skills }: { title: string; skills: Skill[] }) {
   return (
     <div>
-      <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
-        <Icon className="text-blue-500" />
-        {title}
-      </h3>
-
-      <div className="grid gap-6 sm:grid-cols-2">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <ul className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
         {skills.map((skill) => (
-          <div
-            key={skill.name}
-            className="
-              relative group
-              rounded-3xl border bg-background p-6
-              hover:shadow-xl transition
-            "
-          >
-            {/* Tooltip (hover) */}
+          <li key={skill.name}>
+            <div className="flex items-center justify-between gap-4">
+              <p className="font-medium">{skill.name}</p>
+              {skill.level && <SkillLevel level={skill.level} />}
+            </div>
             {skill.description && (
-              <Tooltip text={skill.description} />
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                {skill.description}
+              </p>
             )}
-
-            <p className="font-medium">{skill.name}</p>
-            <SkillLevel level={skill.level} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
-/* ---------- Main ---------- */
 export default function Skills() {
   const t = useTranslations("Skills");
 
-  const techSkills = t.raw("techSkills") as Skill[];
-  const softSkills = t.raw("softSkills") as Skill[];
-
   return (
-    <section className="py-28 bg-card/60 rounded-[3rem] px-6">
-      <h2 className="text-3xl font-bold mb-4 text-center">
-        {t("title")}
-      </h2>
-
-      <p className="text-center text-muted-foreground mb-16">
-        {t("level")}
-      </p>
-
-      <div className="grid gap-20 md:grid-cols-2">
-        <SkillCard
-          title={t("tech")}
-          skills={techSkills}
-          icon={Code}
+    <Section id="skills" title={t("title")} intro={t("level")}>
+      <div className="space-y-14">
+        <div>
+          <SkillGroup title={t("tech")} skills={t.raw("techSkills")} />
+          <div className="mt-8 rounded-xl border bg-card p-5">
+            <p className="text-sm text-muted">
+              <span className="font-medium text-foreground">
+                {t("stackTitle")}
+              </span>{" "}
+              {t("stackDescription")}
+            </p>
+            <p className="mt-2">{t("stack")}</p>
+          </div>
+        </div>
+        <SkillGroup title={t("languages")} skills={t.raw("languageSkills")} />
+        <SkillGroup
+          title={t("certification")}
+          skills={t.raw("certifications")}
         />
-
-        <SkillCard
-          title={t("soft")}
-          skills={softSkills}
-          icon={Users}
-        />
+        <SkillGroup title={t("soft")} skills={t.raw("softSkills")} />
       </div>
-    </section>
+    </Section>
   );
 }

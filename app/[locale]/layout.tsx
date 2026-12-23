@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { locales } from "@/i18n/request";
+import { locales } from "@/i18n/locales";
 import { Providers } from "@/providers/Providers";
 
 type Props = {
