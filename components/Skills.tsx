@@ -1,76 +1,65 @@
 import { useTranslations } from "next-intl";
+import Reveal from "./motion/Reveal";
 import Section from "./Section";
+import SkillGroup from "./SkillGroup";
 
-type Skill = {
-  name: string;
-  level?: number; // 1 - 5
-  description?: string;
-};
-
-function SkillLevel({ level }: { level: number }) {
-  return (
-    <span
-      role="img"
-      aria-label={`${level} / 5`}
-      className="flex shrink-0 gap-1"
-    >
-      {Array.from({ length: 5 }, (_, i) => (
-        <span
-          key={i}
-          className={`h-1.5 w-4 rounded-full ${i < level ? "bg-accent" : "bg-border"}`}
-        />
-      ))}
-    </span>
-  );
-}
-
-function SkillGroup({ title, skills }: { title: string; skills: Skill[] }) {
-  return (
-    <div>
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <ul className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-        {skills.map((skill) => (
-          <li key={skill.name}>
-            <div className="flex items-center justify-between gap-4">
-              <p className="font-medium">{skill.name}</p>
-              {skill.level && <SkillLevel level={skill.level} />}
-            </div>
-            {skill.description && (
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {skill.description}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const tile = "h-full rounded-[1.75rem] bg-tile p-6 sm:p-10";
 
 export default function Skills() {
   const t = useTranslations("Skills");
 
   return (
-    <Section id="skills" title={t("title")} intro={t("level")}>
-      <div className="space-y-14">
-        <div>
-          <SkillGroup title={t("tech")} skills={t.raw("techSkills")} />
-          <div className="mt-8 rounded-xl border bg-card p-5">
-            <p className="text-sm text-muted">
-              <span className="font-medium text-foreground">
-                {t("stackTitle")}
-              </span>{" "}
-              {t("stackDescription")}
-            </p>
-            <p className="mt-2">{t("stack")}</p>
+    <Section id="skills" title={t("title")} intro={t("level")} surface>
+      <div className="grid gap-5 md:grid-cols-2">
+        <Reveal className="md:col-span-2">
+          <div className={tile}>
+            <SkillGroup title={t("tech")} skills={t.raw("techSkills")} wide />
           </div>
-        </div>
-        <SkillGroup title={t("languages")} skills={t.raw("languageSkills")} />
-        <SkillGroup
-          title={t("certification")}
-          skills={t.raw("certifications")}
-        />
-        <SkillGroup title={t("soft")} skills={t.raw("softSkills")} />
+        </Reveal>
+
+        <Reveal className="md:row-span-2">
+          <div className={tile}>
+            <SkillGroup
+              title={t("languages")}
+              skills={t.raw("languageSkills")}
+            />
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className={tile}>
+            <SkillGroup
+              title={t("certification")}
+              skills={t.raw("certifications")}
+            />
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.2}>
+          <div className={tile}>
+            <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              {t("stackTitle")}
+            </h3>
+            <p className="mt-2 text-sm text-muted">{t("stackDescription")}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {t("stack")
+                .split(", ")
+                .map((name, i) => (
+                  <Reveal key={name} effect="pop" delay={0.2 + i * 0.07}>
+                    <span className="block rounded-full border px-3.5 py-1.5 text-sm">
+                      {name}
+                    </span>
+                  </Reveal>
+                ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal className="md:col-span-2">
+          <div className={tile}>
+            <SkillGroup title={t("soft")} skills={t.raw("softSkills")} wide />
+          </div>
+        </Reveal>
       </div>
     </Section>
   );

@@ -18,7 +18,9 @@ const config: Config = {
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        card: "hsl(var(--card))",
+        surface: "hsl(var(--surface))",
+        tile: "hsl(var(--tile))",
+        button: "hsl(var(--button))",
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted))",
