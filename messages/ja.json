@@ -143,7 +143,9 @@
     "certification": "資格",
     "stackTitle": "技術スタック",
     "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js",
-    "stackDescription": "常に技術力の向上を心がけています。"
+    "stackDescription": "常に技術力の向上を心がけています。",
+    "showDetails": "詳細",
+    "hideDetails": "閉じる"
   },
   "Projects": {
     "title": "プロジェクト",

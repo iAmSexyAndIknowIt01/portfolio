@@ -143,7 +143,9 @@
     "certification": "Certification",
     "stackTitle": "Tech Stack",
     "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js",
-    "stackDescription": "I constantly try to improve my tech stack."
+    "stackDescription": "I constantly try to improve my tech stack.",
+    "showDetails": "Details",
+    "hideDetails": "Hide"
   },
   "Projects": {
     "title": "Projects",

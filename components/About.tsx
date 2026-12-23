@@ -15,8 +15,8 @@ export default function About() {
 
   return (
     <Section id="about" title={t("title")}>
-      <p className="max-w-2xl text-xl leading-relaxed">{t("description")}</p>
-      <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">{t("description")}</p>
+      <dl className="mt-8 grid gap-x-10 gap-y-6 sm:mt-10 sm:gap-y-8 sm:grid-cols-2">
         {points.map((key) => (
           <div key={key}>
             <dt className="font-semibold">{t(`${key}.title`)}</dt>

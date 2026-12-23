@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { sections } from "@/data";
@@ -35,14 +35,22 @@ export default function Navbar() {
   const t = useTranslations("Nav");
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
   const links = (className: string) =>
@@ -52,7 +60,7 @@ export default function Navbar() {
         href={`#${id}`}
         onClick={() => setOpen(false)}
         aria-current={active === id ? "location" : undefined}
-        className={`${className} text-sm transition-colors ${
+        className={`${className} transition-colors ${
           active === id
             ? "font-semibold text-accent"
             : "text-muted hover:text-foreground"
@@ -63,7 +71,10 @@ export default function Navbar() {
     ));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur"
+    >
       <nav
         aria-label={t("label")}
         className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8"
@@ -80,7 +91,7 @@ export default function Navbar() {
         </button>
 
         <div className="-ml-3 hidden md:flex">
-          {links("flex h-11 items-center px-3")}
+          {links("flex h-11 items-center px-3 text-sm")}
         </div>
 
         <div className="-mr-3 flex items-center">
@@ -91,9 +102,9 @@ export default function Navbar() {
         {open && (
           <div
             id="mobile-menu"
-            className="absolute inset-x-0 top-full flex flex-col border-b bg-background px-5 py-3 shadow-lg sm:px-8 md:hidden"
+            className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-b bg-background px-5 py-3 shadow-lg sm:px-8 md:hidden"
           >
-            {links("py-3")}
+            {links("flex min-h-11 items-center text-base")}
           </div>
         )}
       </nav>

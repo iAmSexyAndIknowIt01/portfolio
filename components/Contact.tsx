@@ -10,7 +10,7 @@ export default function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-title"
-        className="border-t py-20 md:py-28"
+        className="border-t py-14 md:py-28"
       >
         <h2
           id="contact-title"
@@ -22,10 +22,10 @@ export default function Contact() {
         <p className="mt-8 text-xl font-medium break-all sm:text-2xl">
           {email}
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3 [&>:is(a,button)]:flex-1 [&>:is(a,button)]:justify-center sm:[&>:is(a,button)]:flex-none">
           <a
             href={`mailto:${email}`}
-            className="inline-flex min-h-12 items-center rounded-lg bg-accent px-6 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+            className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-accent px-4 sm:px-6 text-sm font-semibold text-background transition-opacity hover:opacity-85"
           >
             {t("email")}
           </a>
@@ -40,7 +40,7 @@ export default function Contact() {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2 underline-offset-4 hover:text-foreground hover:underline"
+          className="flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
         >
           GitHub
         </a>

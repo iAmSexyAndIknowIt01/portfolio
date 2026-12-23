@@ -49,7 +49,7 @@ export default function Experience() {
               {job.skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-md border bg-card px-2.5 py-1 text-xs"
+                  className="rounded-md border bg-card px-2.5 py-1 text-[0.8125rem]"
                 >
                   {skill}
                 </li>
