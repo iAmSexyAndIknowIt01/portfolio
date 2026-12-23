@@ -28,7 +28,6 @@
   "Experience": {
     "title": "Work Experience",
     "exstaffing": "Staffing management web system sales",
-    "mstaffing": "Staffing management web system sales",
     "tikaa": "Construction order management system sales",
     "present": "Present"
   },
@@ -142,7 +141,7 @@
     "languages": "Languages",
     "certification": "Certification",
     "stackTitle": "Tech Stack",
-    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js",
+    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js, Tailwind CSS, Framer Motion, Vercel, GitHub",
     "stackDescription": "I constantly try to improve my tech stack.",
     "showDetails": "Details",
     "hideDetails": "Hide"

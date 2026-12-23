@@ -12,12 +12,6 @@ const jobs = [
     skills: ["Java", "Oracle", ".NET", "JSP", "SVN"],
   },
   {
-    key: "mstaffing",
-    title: "Mstaffing",
-    start: "2025.06",
-    skills: ["TypeScript", "Next.js", "Supabase", "Vercel", "Tailwind CSS", "Framer Motion", "PostgreSQL", "GitHub"],
-  },
-  {
     key: "exstaffing",
     title: "EXstaffing",
     start: "2023.06",

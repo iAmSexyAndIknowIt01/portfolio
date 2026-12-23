@@ -28,7 +28,6 @@
   "Experience": {
     "title": "職務経歴",
     "exstaffing": "派遣管理ウェブシステムの営業",
-    "mstaffing": "派遣管理ウェブシステムの営業",
     "tikaa": "建設発注管理システムの営業",
     "present": "現在"
   },
@@ -142,7 +141,7 @@
     "languages": "語学",
     "certification": "資格",
     "stackTitle": "技術スタック",
-    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js",
+    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js, Tailwind CSS, Framer Motion, Vercel, GitHub",
     "stackDescription": "常に技術力の向上を心がけています。",
     "showDetails": "詳細",
     "hideDetails": "閉じる"
