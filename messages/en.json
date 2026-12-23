@@ -15,7 +15,8 @@
     "contact": "Contact",
     "toDark": "Switch to dark theme",
     "toLight": "Switch to light theme",
-    "language": "Language"
+    "language": "Language",
+    "toTop": "Back to top"
   },
   "Hero": {
     "name": "Telmen Burgedbaatar",

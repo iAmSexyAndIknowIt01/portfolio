@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import About from "@/components/About";
+import BackToTop from "@/components/BackToTop";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
@@ -27,6 +28,7 @@ export default function Home() {
         <About />
         <Contact />
       </main>
+      <BackToTop />
     </>
   );
 }
