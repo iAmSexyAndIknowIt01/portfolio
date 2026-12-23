@@ -15,7 +15,8 @@
     "contact": "Холбоо барих",
     "toDark": "Бараан горимд шилжих",
     "toLight": "Цайвар горимд шилжих",
-    "language": "Хэл"
+    "language": "Хэл",
+    "toTop": "Хуудасны эхэнд очих"
   },
   "Hero": {
     "name": "Бүргэдбаатар Тэлмэн",
@@ -28,7 +29,6 @@
   "Experience": {
     "title": "Ажлын туршлага",
     "exstaffing": "Түр ажилтан зуучлалын удирдлагын веб систем",
-    "mstaffing": "Түр ажилтан зуучлалын удирдлагын веб систем",
     "tikaa": "Барилгын захиалгын удирдлагын систем",
     "present": "одоог хүртэл"
   },
@@ -142,7 +142,7 @@
     "languages": "Хэлний мэдлэг",
     "certification": "Гэрчилгээ",
     "stackTitle": "Технологи",
-    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js",
+    "stack": "React.js, Express, TypeScript, Vue.js, Nuxt.js, Next.js, Tailwind CSS, Framer Motion, Vercel, GitHub",
     "stackDescription": "Техникийн мэдлэгээ тасралтгүй өргөжүүлдэг.",
     "showDetails": "Дэлгэрэнгүй",
     "hideDetails": "Хураах"
